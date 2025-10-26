@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search } from "lucide-react";
 import { SpotifyArtist } from "@/types/spotify";
 
@@ -33,7 +33,27 @@ export default function ArtistSearch({ onArtistSelect }: ArtistSearchProps) {
       }
 
       const data = await response.json();
-      setArtists(data.artists?.items || []);
+      const allArtists = data.artists?.items || [];
+
+      // handle diacritics (accents)
+      const normalize = (str: string) =>
+        str
+          .normalize("NFD")
+          .replace(/\p{Diacritic}/gu, "")
+          .toLowerCase();
+
+      // Case-insensitive exact match on name
+      const filteredArtists = allArtists.filter((artist: SpotifyArtist) =>
+        normalize(artist.name).includes(normalize(searchQuery))
+      );
+
+      // Sort by followers descending
+      const sortedArtists = filteredArtists.sort(
+        (a: SpotifyArtist, b: SpotifyArtist) =>
+          b.followers.total - a.followers.total
+      );
+
+      setArtists(sortedArtists);
     } catch (error) {
       console.error("Search error:", error);
       setError("Failed to search artists. Please try again.");
@@ -43,26 +63,15 @@ export default function ArtistSearch({ onArtistSelect }: ArtistSearchProps) {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    searchArtists(query);
-  };
-
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setQuery(value);
-
-    // Debounced search after 300ms
-    setTimeout(() => {
-      if (value === query) {
-        searchArtists(value);
-      }
-    }, 300);
+    searchArtists(value);
   };
 
   return (
     <div className="w-full max-w-2xl mx-auto">
-      <form onSubmit={handleSubmit} className="mb-6">
+      <div className="mb-6">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
           <input
@@ -73,7 +82,7 @@ export default function ArtistSearch({ onArtistSelect }: ArtistSearchProps) {
             className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent dark:bg-gray-800 dark:border-gray-600 dark:text-white"
           />
         </div>
-      </form>
+      </div>
 
       {loading && (
         <div className="text-center py-4">
