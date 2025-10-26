@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { spotifyFetch } from '@/lib/spotify';
+import { spotifyFetch } from '@/lib/spotify_access';
 
 const SPOTIFY_BASE_URL = 'https://api.spotify.com/v1';
 
