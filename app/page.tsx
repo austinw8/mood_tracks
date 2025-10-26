@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Music, Github } from "lucide-react";
+import { Music, Github, Sparkles, TrendingUp } from "lucide-react";
 import ArtistSearch from "@/components/ArtistSearch";
 import ArtistAnalysis from "@/components/ArtistAnalysis";
 import { SpotifyArtist } from "@/types/spotify";
@@ -12,37 +12,52 @@ export default function Home() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen flex flex-col justify-center items-center animated-gradient">
       {/* Header */}
-      <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+      <header className="glass-dark border-b border-white/10 sticky top-0 z-50 w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <Music className="w-8 h-8 text-sky-600 mr-3" />
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-                MoodTracks
-              </h1>
+              <div className="relative">
+                <Music className="w-8 h-8 text-cyan-400 mr-3" />
+                <div className="absolute inset-0 w-8 h-8 bg-cyan-400/20 rounded-full blur-lg"></div>
+              </div>
+              <h1 className="text-2xl font-bold gradient-text">MoodTracks</h1>
+            </div>
+            <div className="flex items-center space-x-4">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center px-4 py-2 text-white/80 hover:text-white transition-all duration-300 hover:bg-white/10 rounded-lg"
+              >
+                <Github className="w-5 h-5 mr-2" />
+                <span className="hidden sm:inline">GitHub</span>
+              </a>
             </div>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="grow flex flex-col justify-center items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {selectedArtist ? (
           <ArtistAnalysis
             artist={selectedArtist}
             onBack={() => setSelectedArtist(null)}
           />
         ) : (
-          <div>
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-                View an Artist
+          <div className="text-center">
+            {/* Hero Section */}
+            <div className="mb-12">
+              <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Discover Your Artist's
+                <span className="block gradient-text">Musical Journey</span>
               </h2>
-              <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Search for any artist to explore how their musical mood and
-                style have evolved over time
+
+              <p className="text-xl text-white/70 max-w-4xl mx-auto mb-8 leading-relaxed">
+                Explore how your favorite artists' musical mood, energy, and
+                style have evolved over time.
               </p>
             </div>
 
@@ -52,24 +67,18 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-16">
+      <footer className="glass-dark border-t border-white/10 w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center">
-              <Music className="w-6 h-6 text-sky-600 mr-2" />
-              <span className="text-gray-600 dark:text-gray-400">
-                MoodTracks - Powered by Spotify Web API
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center mb-4 md:mb-0">
+              <Music className="w-6 h-6 text-cyan-400 mr-2" />
+              <span className="text-white/60">
+                MoodTracks © 2024 - Discover Music Evolution
               </span>
             </div>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
-            >
-              <Github className="w-5 h-5 mr-2" />
-              View Code on GitHub
-            </a>
+            <div className="text-white/40 text-sm">
+              Built with Next.js, TypeScript & Spotify API
+            </div>
           </div>
         </div>
       </footer>
